@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body { font-family: Arial; background: linear-gradient(to right, #171717, #181819); color:white; text-align:center; }
+.container { background:white; color:black; padding:20px; width:350px; margin:auto; margin-top:50px; border-radius:10px; }
+
+input, button {
+    margin:8px;
+    padding:10px;
+    width:90%;
+}
+
+button {
+    background:#343436;
+    color:white;
+    border:none;
+}
+</style>
+</head>
+
+<body>
+
+<a href="/logout" style="color:white;">Logout</a>
+
+<div class="container">
+<h2>Fuel Price Prediction</h2>
+
+<form action="/predict" method="post">
+<input type="text" name="country" placeholder="Country"><br>
+<input type="text" name="region" placeholder="Region"><br>
+<input type="text" name="income" placeholder="Income Level"><br>
+<input type="text" name="subsidy" placeholder="Subsidy Level"><br>
+
+<input type="number" step="any" name="diesel" placeholder="Diesel Price"><br>
+<input type="number" step="any" name="lpg" placeholder="LPG Price"><br>
+<input type="number" step="any" name="brent" placeholder="Brent Price"><br>
+<input type="number" step="any" name="tax" placeholder="Tax %"><br>
+
+<button type="submit">Predict</button>
+</form>
+
+<h3>Prediction: {{ prediction }}</h3>
+<h4>Accuracy: {{ accuracy }}</h4>
+
+</div>
+
+</body>
+</html>
